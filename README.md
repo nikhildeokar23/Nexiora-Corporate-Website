@@ -1,4 +1,5 @@
-# NEXIORA website
+# NEXIORA Corporate Website
+
 
 React + Vite + Tailwind CSS single-page site. All components, pages, data files, images and
 routes are unchanged from the original upload.
