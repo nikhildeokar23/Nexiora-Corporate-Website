@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@import 'tailwindcss';
+
+/*
+  Design tokens. The original tailwind.config.js was not included in the upload,
+  so these were rebuilt from how the components use them. Edit values here.
+*/
+@theme {
+  --color-midnight-700: #102042;
+  --color-midnight-800: #0b1730;
+  --color-midnight-900: #070f24;
+  --color-midnight-950: #050a17;
+
+  --color-skyan-200: #a5f0ff;
+  --color-skyan-300: #6ee7ff;
+  --color-skyan-400: #38d9ff;
+
+  --color-royal-600: #1e4fd6;
+
+  --color-mist: #eef2f9;
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: Inter, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --background-image-accent-gradient: linear-gradient(
+    135deg,
+    #38d9ff 0%,
+    #2563eb 100%
+  );
+
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-marquee-reverse: marquee-reverse 30s linear infinite;
+  --animate-orbit: orbit 30s linear infinite;
+  --animate-pulse-glow: pulse-glow 2s ease-in-out infinite;
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes marquee-reverse {
+    0% {
+      transform: translateX(-50%);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+  @keyframes orbit {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes pulse-glow {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.35;
+    }
+  }
+}
+
+@utility bg-rise-gradient {
+  background-image: linear-gradient(180deg, #0b1730 0%, #050a17 100%);
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    background-color: #050a17;
+    color: #eef2f9;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  ::selection {
+    background: #38d9ff;
+    color: #050a17;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #070f24;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1e4fd6;
+    border-radius: 4px;
+  }
+
+  :focus-visible {
+    outline: 2px solid #38d9ff;
+    outline-offset: 3px;
+  }
+}
+
+.glass {
+  background: rgba(11, 23, 48, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(56, 217, 255, 0.12);
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #6ee7ff 0%, #3b7bf0 60%, #38d9ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.input {
+  width: 100%;
+  background: rgba(11, 23, 48, 0.7);
+  border: 1px solid rgba(56, 217, 255, 0.15);
+  border-radius: 0.75rem;
+  padding: 0.7rem 1rem;
+  color: #eef2f9;
+  font-size: 1rem; /* 16px on phones – prevents iOS Safari auto-zoom on focus */
+  transition: border-color 0.2s ease;
+}
+@media (min-width: 768px) {
+  .input { font-size: 0.9rem; }
+}
+.input:focus {
+  outline: none;
+  border-color: #38d9ff;
+}
+.input::placeholder {
+  color: rgba(238, 242, 249, 0.35);
+}
+
+.grid-bg {
+  background-image: linear-gradient(rgba(56,217,255,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56,217,255,0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
